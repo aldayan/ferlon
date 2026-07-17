@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferlon | Distribución Líder para Supermercados y Productos Naturales</title>
+    <meta name="description" content="Especialistas en la distribución mayorista de aceites, derivados del coco y suministros para supermercados. Calidad y logística eficiente con Ferlon.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#064E3B', // Verde Esmeralda Profundo
+                        accent: '#F59E0B',  // Ámbar/Aceite
+                        secondary: '#065F46',
+                        nature: '#ECFDF5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(6, 78, 59, 0.1);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #064E3B 0%, #065F46 100%);
+            position: relative;
+        }
+        .hero-pattern {
+            background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+            opacity: 0.05;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgba(6, 78, 59, 0.15);
+        }
+        .btn-accent {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-accent:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-white font-sans text-slate-800">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full z-50 glass-header">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 group cursor-pointer">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg group-hover:rotate-12 transition-transform">
+                    <i data-lucide="truck" class="w-6 h-6"></i>
+                </div>
+                <span class="text-primary font-display text-2xl tracking-tighter">FERLON</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600 italic">
+                <a href="#inicio" class="hover:text-primary transition-colors">Inicio</a>
+                <a href="#nosotros" class="hover:text-primary transition-colors">Nosotros</a>
+                <a href="#productos" class="hover:text-primary transition-colors">Productos</a>
+                <a href="#logistica" class="hover:text-primary transition-colors">Logística</a>
+                <a href="#contacto" class="btn-accent text-white px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-bold shadow-md">Solicitar Catálogo</a>
+            </nav>
+
+            <!-- Mobile Toggle -->
+            <button class="md:hidden text-primary" id="menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 py-6 border-t border-slate-100 shadow-xl">
+            <div class="flex flex-col space-y-4 text-slate-600 font-medium">
+                <a href="#inicio" class="mobile-link">Inicio</a>
+                <a href="#nosotros" class="mobile-link">Nosotros</a>
+                <a href="#productos" class="mobile-link">Productos</a>
+                <a href="#contacto" class="text-accent font-bold">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center pt-20 hero-gradient text-white overflow-hidden">
+        <div class="absolute inset-0 hero-pattern"></div>
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div data-aos="fade-right">
+                <span class="inline-block px-4 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-bold uppercase tracking-widest mb-6 border border-white/20">
+                    Suministro Global & Calidad Local
+                </span>
+                <h1 class="text-5xl md:text-7xl font-display leading-tight mb-6">
+                    Del origen a su <span class="text-accent">estante</span>
+                </h1>
+                <p class="text-lg text-emerald-100/80 mb-8 max-w-lg leading-relaxed">
+                    Líderes en distribución masiva para supermercados. Especialistas en aceites vegetales de alta pureza y productos derivados del coco con estándares internacionales.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#productos" class="btn-accent text-center px-8 py-4 rounded-2xl font-bold flex items-center justify-center text-white">
+                        Explorar Productos <i data-lucide="shopping-bag" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <a href="#logistica" class="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-center px-8 py-4 rounded-2xl font-bold transition-all">
+                        Nuestra Red Logística
+                    </a>
+                </div>
+            </div>
+            <div class="relative" data-aos="zoom-out" data-aos-delay="200">
+                <div class="relative z-10 rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white/5">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000" alt="Supermercado Moderno" class="w-full h-auto object-cover scale-105 hover:scale-100 transition-transform duration-700">
+                </div>
+                <!-- Floating Elements -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl z-20 hidden lg:block" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center space-x-3 text-primary">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        <div>
+                            <p class="font-bold text-lg">100% Certificado</p>
+                            <p class="text-slate-500 text-xs uppercase">Calidad Alimentaria</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnerships / Clients -->
+    <section class="py-12 bg-nature/50 border-b border-emerald-100">
+        <div class="container mx-auto px-6">
+            <p class="text-center text-slate-400 text-xs font-bold uppercase tracking-[0.3em] mb-8">Proveemos a las cadenas más grandes</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all">
+                <div class="font-display text-2xl font-bold text-primary">ALIMENTA</div>
+                <div class="font-display text-2xl font-bold text-primary">GLOBAL-MART</div>
+                <div class="font-display text-2xl font-bold text-primary">SUPER-STOCK</div>
+                <div class="font-display text-2xl font-bold text-primary">NATUR-DIST</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-20 items-center">
+                <div class="lg:w-1/2 grid grid-cols-2 gap-6" data-aos="fade-right">
+                    <div class="space-y-6">
+                        <img src="https://images.unsplash.com/photo-1621460245131-00bac079446d?auto=format&fit=crop&q=80&w=400" alt="Aceite de Coco" class="rounded-3xl shadow-lg w-full h-64 object-cover">
+                        <div class="bg-accent p-8 rounded-3xl text-white">
+                            <h4 class="text-4xl font-display mb-2">20+</h4>
+                            <p class="font-semibold uppercase text-xs tracking-wider">Años de Distribución</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6 mt-12">
+                        <div class="bg-primary p-8 rounded-3xl text-white">
+                            <h4 class="text-4xl font-display mb-2">500k</h4>
+                            <p class="font-semibold uppercase text-xs tracking-wider">Toneladas Anuales</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&q=80&w=400" alt="Aceites Vegetales" class="rounded-3xl shadow-lg w-full h-64 object-cover">
+                    </div>
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h2 class="text-accent font-bold tracking-[0.2em] uppercase text-sm mb-4">Conozca a Ferlon</h2>
+                    <h3 class="text-4xl md:text-5xl font-display text-primary mb-8 leading-tight">Excelencia en el suministro masivo de alimentos</h3>
+                    <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+                        Nacimos para cerrar la brecha entre los grandes productores y el consumidor final. En Ferlon, no solo movemos cajas; garantizamos que cada gota de aceite y cada derivado de coco cumpla con la frescura que su cliente exige.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-nature text-primary rounded-xl flex items-center justify-center italic font-bold">M</div>
+                            <div>
+                                <h5 class="font-bold text-primary">Misión</h5>
+                                <p class="text-sm text-slate-500 italic">Eficiencia logística que reduce costos y mejora la calidad.</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-nature text-primary rounded-xl flex items-center justify-center italic font-bold">V</div>
+                            <div>
+                                <h5 class="font-bold text-primary">Visión</h5>
+                                <p class="text-sm text-slate-500 italic">Ser el referente panregional en distribución de productos básicos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products / Services -->
+    <section id="productos" class="py-24 bg-nature/30">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-20" data-aos="fade-up">
+                <h2 class="text-accent font-bold tracking-[0.2em] uppercase text-sm mb-4">Nuestro Catálogo</h2>
+                <h3 class="text-4xl font-display text-primary">Productos estrella con garantía Ferlon</h3>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Producto 1 -->
+                <div class="product-card bg-white p-4 rounded-[2.5rem] shadow-sm border border-emerald-50 transition-all group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-[2rem] h-64 mb-6 italic">
+                        <img src="https://images.unsplash.com/photo-1590779033100-9f60705a2f3b?auto=format&fit=crop&q=80&w=500" alt="Derivados de Coco" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary italic">TOP VENTAS</div>
+                    </div>
+                    <div class="px-4 pb-6 italic">
+                        <h4 class="text-2xl font-display text-primary mb-2">Especialistas en Coco</h4>
+                        <p class="text-slate-500 mb-6 text-sm">Desde coco rallado para panaderías industriales hasta leche y agua de coco para retail.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-xs text-slate-600"><i data-lucide="check" class="w-4 h-4 text-accent mr-2"></i> Grado Alimenticio A</li>
+                            <li class="flex items-center text-xs text-slate-600"><i data-lucide="check" class="w-4 h-4 text-accent mr-2"></i> Origen Sostenible</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card bg-white p-4 rounded-[2.5rem] shadow-sm border border-emerald-50 transition-all group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-[2rem] h-64 mb-6 italic">
+                        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&q=80&w=500" alt="Aceites Vegetales" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary italic">GRANEL & RETAIL</div>
+                    </div>
+                    <div class="px-4 pb-6 italic">
+                        <h4 class="text-2xl font-display text-primary mb-2">Aceites de Calidad</h4>
+                        <p class="text-slate-500 mb-6 text-sm">Distribución de aceite de palma, girasol y mezclas premium para consumo masivo.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-xs text-slate-600"><i data-lucide="check" class="w-4 h-4 text-accent mr-2"></i> Envases Personalizados</li>
+                            <li class="flex items-center text-xs text-slate-600"><i data-lucide="check" class="w-4 h-4 text-accent mr-2"></i> Sin Colesterol</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card bg-white p-4 rounded-[2.5rem] shadow-sm border border-emerald-50 transition-all group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-[2rem] h-64 mb-6 italic">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=500" alt="Suministro Supermercados" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary italic">SOLUCIÓN COMPLETA</div>
+                    </div>
+                    <div class="px-4 pb-6 italic">
+                        <h4 class="text-2xl font-display text-primary mb-2">Canal Supermercados</h4>
+                        <p class="text-slate-500 mb-6 text-sm">Suministro integral de productos de despensa con reposición inteligente y logística propia.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-xs text-slate-600"><i data-lucide="check" class="w-4 h-4 text-accent mr-2"></i> Reposición Rápida</li>
+                            <li class="flex items-center text-xs text-slate-600"><i data-lucide="check" class="w-4 h-4 text-accent mr-2"></i> Gestión de Inventarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Ferlon -->
+    <section id="logistica" class="py-24 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center italic">
+                <div data-aos="fade-right">
+                    <h2 class="text-accent font-bold tracking-widest uppercase text-sm mb-4">Ventajas Ferlon</h2>
+                    <h3 class="text-4xl md:text-5xl font-display mb-8">Infraestructura que impulsa su crecimiento</h3>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-6">
+                            <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-accent shrink-0">
+                                <i data-lucide="truck" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold mb-2 italic">Flota de Distribución Propia</h5>
+                                <p class="text-emerald-100/70 italic">Controlamos cada tramo de la cadena de frío y transporte seco para asegurar la integridad.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-6">
+                            <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-accent shrink-0">
+                                <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold mb-2 italic">Precios Directos de Origen</h5>
+                                <p class="text-emerald-100/70 italic">Eliminamos intermediarios innecesarios para ofrecer los márgenes más competitivos del mercado.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-6">
+                            <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-accent shrink-0">
+                                <i data-lucide="refresh-cw" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold mb-2 italic">Ciclos de Reposición Optimizados</h5>
+                                <p class="text-emerald-100/70 italic">Garantizamos que sus estantes nunca estén vacíos con nuestro sistema de stock preventivo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative lg:block hidden" data-aos="fade-left">
+                    <div class="absolute inset-0 bg-accent rounded-[3rem] rotate-3 -z-10 opacity-20"></div>
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800" alt="Centro Logístico" class="rounded-[3rem] shadow-2xl relative z-10">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-white overflow-hidden italic">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h3 class="text-3xl font-display text-primary italic">Lo que dicen nuestros aliados</h3>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="p-10 rounded-[2rem] bg-nature/50 border border-emerald-100" data-aos="fade-up" data-aos-delay="100">
+                    <i data-lucide="quote" class="w-10 h-10 text-accent/30 mb-6"></i>
+                    <p class="text-slate-600 mb-8 font-medium">"Cambiar a Ferlon como nuestro proveedor principal de aceites fue la mejor decisión logística del año. La consistencia en la entrega es impecable."</p>
+                    <div class="flex items-center space-x-4 italic">
+                        <div class="w-12 h-12 rounded-full bg-primary/20"></div>
+                        <div>
+                            <p class="font-bold text-primary">Elena Martínez</p>
+                            <p class="text-xs text-slate-400 font-bold uppercase">Dir. Compras - SuperMerca</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-10 rounded-[2rem] bg-nature/50 border border-emerald-100" data-aos="fade-up" data-aos-delay="200">
+                    <i data-lucide="quote" class="w-10 h-10 text-accent/30 mb-6"></i>
+                    <p class="text-slate-600 mb-8 font-medium">"Su catálogo de derivados de coco es el más completo del país. Nos ayudan a diferenciar nuestra sección de productos naturales."</p>
+                    <div class="flex items-center space-x-4 italic">
+                        <div class="w-12 h-12 rounded-full bg-primary/20"></div>
+                        <div>
+                            <p class="font-bold text-primary">Carlos Ruiz</p>
+                            <p class="text-xs text-slate-400 font-bold uppercase">Gerente General - Natural-Stock</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-slate-50 italic">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+                <!-- Info Section -->
+                <div class="lg:w-1/3 bg-primary p-12 text-white relative">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent/20 rounded-bl-full"></div>
+                    <h3 class="text-3xl font-display mb-8">Hablemos de negocios</h3>
+                    <p class="text-emerald-100/70 mb-12">Nuestros ejecutivos corporativos están listos para presentarle una propuesta personalizada.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-accent"><i data-lucide="phone"></i></div>
+                            <div>
+                                <p class="text-xs text-emerald-200/50 uppercase font-bold">Línea Mayorista</p>
+                                <p class="font-bold">+34 910 888 777</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-accent"><i data-lucide="mail"></i></div>
+                            <div>
+                                <p class="text-xs text-emerald-200/50 uppercase font-bold">Cotizaciones</p>
+                                <p class="font-bold">ventas@ferlon.dist</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-accent"><i data-lucide="map-pin"></i></div>
+                            <div>
+                                <p class="text-xs text-emerald-200/50 uppercase font-bold">Centro de Distribución</p>
+                                <p class="font-bold text-sm">Polígono Industrial Sur, Madrid</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Section -->
+                <div class="lg:w-2/3 p-12 lg:p-16">
+                    <form id="ferlonForm" class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-8 italic">
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-primary ml-1 uppercase tracking-wider italic">Nombre de Empresa</label>
+                                <input type="text" required class="w-full bg-slate-50 border-none px-5 py-4 rounded-2xl focus:ring-2 focus:ring-accent transition-all italic" placeholder="Supermercados XYZ">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-primary ml-1 uppercase tracking-wider italic">Persona de Contacto</label>
+                                <input type="text" required class="w-full bg-slate-50 border-none px-5 py-4 rounded-2xl focus:ring-2 focus:ring-accent transition-all italic" placeholder="Nombre completo">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-8 italic">
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-primary ml-1 uppercase tracking-wider italic">Email Corporativo</label>
+                                <input type="email" required class="w-full bg-slate-50 border-none px-5 py-4 rounded-2xl focus:ring-2 focus:ring-accent transition-all italic" placeholder="compras@empresa.com">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-bold text-primary ml-1 uppercase tracking-wider italic">Interés Principal</label>
+                                <select class="w-full bg-slate-50 border-none px-5 py-4 rounded-2xl focus:ring-2 focus:ring-accent transition-all italic">
+                                    <option>Aceites Vegetales</option>
+                                    <option>Derivados del Coco</option>
+                                    <option>Suministro Integral Supermercados</option>
+                                    <option>Logística / Marca Blanca</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-primary ml-1 uppercase tracking-wider italic">Mensaje / Requerimientos</label>
+                            <textarea rows="4" class="w-full bg-slate-50 border-none px-5 py-4 rounded-2xl focus:ring-2 focus:ring-accent transition-all italic" placeholder="Detalle su volumen de compra estimado..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-accent text-white font-bold py-5 rounded-2xl shadow-xl italic tracking-widest uppercase text-sm">
+                            Iniciar Colaboración
+                        </button>
+                    </form>
+                    <div id="formSuccess" class="hidden mt-6 p-4 bg-emerald-100 text-emerald-700 rounded-2xl text-center font-bold italic">
+                        Solicitud recibida. Un ejecutivo se pondrá en contacto en menos de 24 horas.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary pt-20 pb-10 text-emerald-100/50 italic border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-20 italic">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-8 group italic">
+                        <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center text-white italic">F</div>
+                        <span class="text-white font-display text-2xl tracking-tighter italic">FERLON</span>
+                    </div>
+                    <p class="max-w-sm mb-8 text-lg italic">
+                        Transformando la cadena de suministro masiva con integridad, innovación y compromiso con la calidad.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i data-lucide="linkedin" class="w-5 h-5 text-white"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i data-lucide="instagram" class="w-5 h-5 text-white"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-display font-bold mb-8 uppercase tracking-widest text-xs">Categorías</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">Aceites de Palma</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Coco Deshidratado</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Leche de Coco Industrial</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Aceites Orgánicos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-display font-bold mb-8 uppercase tracking-widest text-xs">Nuestra Empresa</h5>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Trabaja con Ferlon</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Sostenibilidad</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Política de Calidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] font-bold">
+                <p>&copy; 2024 FERLON DISTRIBUCIONES S.L. TODOS LOS DERECHOS RESERVADOS.</p>
+                <div class="mt-4 md:mt-0 flex space-x-8">
+                    <a href="#" class="hover:text-white">Legal</a>
+                    <a href="#" class="hover:text-white">Privacidad</a>
+                    <a href="#" class="hover:text-white">Logística</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS & Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS Init
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Form Logic
+        const ferlonForm = document.getElementById('ferlonForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        ferlonForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            ferlonForm.style.opacity = '0.5';
+            ferlonForm.style.pointerEvents = 'none';
+            
+            setTimeout(() => {
+                ferlonForm.reset();
+                ferlonForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+            }, 1500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg', 'py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('shadow-lg', 'py-2');
+                header.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
